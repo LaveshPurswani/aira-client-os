@@ -68,7 +68,7 @@ export function BottomDock({ className }: BottomDockProps) {
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="overflow-hidden whitespace-nowrap text-sm font-medium"
+                      className="hidden sm:inline-block overflow-hidden whitespace-nowrap text-sm font-medium"
                     >
                       {item.label}
                     </motion.span>

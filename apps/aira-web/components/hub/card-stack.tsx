@@ -11,6 +11,9 @@ import {
 } from 'framer-motion';
 import { Inbox } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ROUTES } from '@/lib/constants';
+import Link from 'next/link';
 import { SendMessageCard, type Attachment } from './send-message-card';
 import { cn } from '@/lib/utils';
 import { SPRING_CONFIG } from '@/lib/constants';
@@ -130,6 +133,21 @@ function EmptyState({
       >
         {subtitle}
       </motion.p>
+      
+      {!isFiltered && (
+        <motion.div
+           initial={{ opacity: 0, y: 8 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ delay: 0.3 }}
+           className="mt-6"
+        >
+          <Link href={ROUTES.RULES_NEW}>
+            <Button>
+              Create New Rule
+            </Button>
+          </Link>
+        </motion.div>
+      )}
 
       {/* Category chips for filtered empty state */}
       {isFiltered && totalOtherTasks > 0 && (

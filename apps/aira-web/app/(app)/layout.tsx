@@ -3,6 +3,7 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import { BottomDock } from '@/components/layout';
+import { OnboardingTooltip } from '@/components/layout/onboarding-tooltip';
 import { AuthGuard } from '@/components/auth';
 import { ToastProvider } from '@/components/ui/toast';
 
@@ -21,7 +22,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <ToastProvider>
         <div className={shouldShowDock ? 'min-h-screen pb-24' : 'min-h-screen'}>
           {children}
-          {shouldShowDock && <BottomDock />}
+          {shouldShowDock && (
+            <>
+              <BottomDock />
+              <OnboardingTooltip />
+            </>
+          )}
         </div>
       </ToastProvider>
     </AuthGuard>

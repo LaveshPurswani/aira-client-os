@@ -127,13 +127,23 @@ export default function WhatsAppSetupPage() {
   });
 
   const handleConnectError = useCallback(() => {
-    showToast('Max limit reached! Please try again later.', 'error');
+    showToast('Connection limit reached. Please wait a moment and try again.', 'error');
     router.back();
   }, [showToast, router]);
 
   useEffect(() => {
     if (!hasCalledConnect.current && !linkCode && !isWahaConnected) {
       hasCalledConnect.current = true;
+      
+      if(hasCalledConnect.current){
+        console.log('has called connect'+ hasCalledConnect.current);
+      }
+      if(linkCode){
+        console.log('link code'+ linkCode);
+      }
+      if(isWahaConnected){
+        console.log('is waha connected'+ isWahaConnected);
+      }
       connect(undefined, {
         onError: handleConnectError,
       });

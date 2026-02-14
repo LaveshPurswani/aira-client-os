@@ -16,7 +16,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'AiRA - AI Rule Automation',
+  title: '[DEV]AiRA - AI Rule Automation',
+  // template: '[DEV]%s | AiRA', // All pages will get [DEV] prefix
   description: 'Intelligent automation for WhatsApp and connected services',
   icons: {
     icon: '/favicon.ico',
